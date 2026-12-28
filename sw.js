@@ -1,5 +1,5 @@
 // Offline shell for the Nilufer system. Data is never cached here: Firestore keeps its own offline copy.
-const CACHE = 'nilufer-v1';
+const CACHE = 'nilufer-v2';
 const SHELL = ['./', './index.html', './fb.js', './mark.png', './logo.png', './manifest.webmanifest', './icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

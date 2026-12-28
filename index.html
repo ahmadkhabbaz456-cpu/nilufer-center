@@ -740,8 +740,16 @@ async function boot(){
   myId=user.uid;await loadMe(user);
  });
 }
+let gateEmail='';
 async function loadMe(user){
- let snap=null;try{snap=await db.doc('staff/'+myId).get()}catch(e){}
+ gateEmail=user&&user.email||'';
+ let snap=null,err=null;
+ for(let i=0;i<4;i++){try{snap=await db.doc('staff/'+myId).get();err=null;break}catch(e){err=e;await new Promise(r=>setTimeout(r,800*(i+1)))}}
+ if(err){gate('neterr');return}
+ if(!snap.exists){
+  // the owner's own record went missing: rebuild it (the rules allow only the uid saved in meta/owner)
+  try{const o=await db.doc('meta/owner').get();if(o.exists&&o.data().uid===myId){await db.doc('staff/'+myId).set({displayName:(user&&user.displayName)||T('المالك','Owner'),email:gateEmail.toLowerCase(),role:'owner',active:true,added:new Date().toISOString()});snap=await db.doc('staff/'+myId).get()}}catch(e){}
+ }
  if(!snap||!snap.exists){gate('unreg');return}
  me=Object.assign({id:myId},snap.data());
  if(me.active===false){gate('inactive');return}
@@ -758,10 +766,12 @@ function gate(mode){
  B.append(el('img',{class:'logo',src:'logo.png',alt:T('شعار مركز نيلوفر','Nilufer logo')}));
  const langBtn=el('button',{type:'button',class:'btn sec sm',style:'margin-top:18px',onclick:()=>{toggleLang();gate(mode)}},svg('lang'),u('lang'));
  const outBtn=el('button',{type:'button',class:'btn sec sm',style:'margin-top:18px',onclick:()=>FB.signOut(auth)},T('تسجيل الخروج','Sign out'));
+ if(mode==='neterr'){B.append(el('h1',{},T('تعذّر الاتصال','Could not connect')),el('p',{class:'sub'},T('ما قدرنا نتحقق من حسابك. تأكد من الإنترنت وحاول مرة ثانية.','We could not check your account. Check your connection and try again.')),el('div',{style:'display:flex;gap:8px;justify-content:center'},el('button',{type:'button',class:'btn',style:'margin-top:18px',onclick:()=>location.reload()},T('حاول مرة ثانية','Try again')),outBtn));return}
  if(mode==='noid'){B.append(el('h1',{},T('نظام مركز نيلوفر','Nilufer system')),el('p',{class:'sub'},T('تعذّر تحميل النظام. تأكد من الاتصال بالإنترنت وحدّث الصفحة.','The system could not load. Check your connection and refresh.')));return}
  if(mode==='unreg'||mode==='inactive'){
   B.append(el('h1',{},mode==='unreg'?T('حسابك غير مضاف للفريق','Your account is not on the team'):T('حسابك موقوف','Your account is disabled')),
    el('p',{class:'sub'},mode==='unreg'?T('اطلب من مالك المركز يضيفك من «الإعدادات ← الفريق والصلاحيات».','Ask the centre owner to add you under Settings → Team & access.'):T('تواصل مع مالك المركز لإعادة تفعيله.','Contact the centre owner to re-enable it.')),
+   gateEmail?el('p',{class:'sub',style:'margin-top:6px'},T('داخل بالإيميل: ','Signed in as: '),el('b',{dir:'ltr'},gateEmail)):'',
    el('div',{style:'display:flex;gap:8px;justify-content:center'},outBtn,langBtn));
   if(mode==='unreg')checkSetup(B);return}
  if(mode==='setup'){setupForm(B,langBtn);return}
