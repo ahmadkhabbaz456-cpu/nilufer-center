@@ -282,12 +282,16 @@ dialog#drw::backdrop{background:rgba(30,20,48,.38)}
 @media (max-width:860px){.app.mini{grid-template-columns:1fr}.pinbtn{display:none}}
 
 @media (max-width:980px){.cols3{grid-template-columns:1fr}}
+.scrim{display:none;position:fixed;inset:0;background:rgba(30,20,48,.45);z-index:29;border:0;padding:0;cursor:pointer}
+.scrim span{position:absolute;top:14px;inset-inline-start:284px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.scrim svg{width:20px;height:20px}
 @media (max-width:860px){
  #gate{grid-template-columns:1fr}#gate .art{display:none}
  .app{grid-template-columns:1fr}
  aside.side{position:fixed;inset-block:0;inset-inline-start:0;width:270px;z-index:30;transform:translateX(100%);transition:transform .2s}
  [dir=ltr] aside.side{transform:translateX(-100%)}
  aside.side.open{transform:none}
+ .side.open~.scrim{display:block}
  .menu-btn{display:grid}
  .topbar{padding:0 14px}.page{padding:18px 14px 64px}
  .form{grid-template-columns:1fr}
@@ -309,6 +313,7 @@ dialog#drw::backdrop{background:rgba(30,20,48,.38)}
 </div>
 <div class="app hide" id="app">
  <aside class="side" id="side"></aside>
+ <button type="button" class="scrim" id="scrim" aria-label="إغلاق القائمة"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
  <main>
   <div class="topbar">
    <button class="iconbtn menu-btn" id="menuBtn" aria-label="Menu" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -865,6 +870,8 @@ function renderNavCounts(){const set=(k,n)=>{const b=document.querySelector(`.na
  const t=today();set('today',rows('clients').filter(c=>c.nextFollow&&c.nextFollow<=t&&c.stage!=='lapsed').length);set('requests',rows('requests').filter(r=>r.status==='new').length);set('tasks',rows('tasks').filter(x=>x.status!=='done'&&x.due&&x.due<t).length)}
 function go(k){view=k;$('#side').classList.remove('open');for(const b of document.querySelectorAll('.nav button'))b.setAttribute('aria-current',b.dataset.v===k?'true':'false');renderView();scrollTo(0,0)}
 $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+$('#scrim').onclick=()=>$('#side').classList.remove('open');
+{let sx=0,sy=0;const sd=$('#side');sd.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});sd.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&(document.dir==='ltr'||document.documentElement.dir==='ltr'?dx<0:dx>0))sd.classList.remove('open')},{passive:true})}
 const SUB={requests:['الطلبات اللي وصلت من نموذج التسجيل','Requests sent from the sign-up form'],report:['تقرير جاهز للطباعة والمشاركة مع الشركاء','A print-ready report for the partners'],schedule:['كل الدورات على أيام الأسبوع والقاعات','All courses across the week and rooms'],dash:['صورة شاملة عن أداء المركز','The centre at a glance'],today:['ما يحتاج متابعتك اليوم','What needs you today'],clients:['كل العملاء وأولياء الأمور في مكان واحد','All clients and parents in one place'],pipeline:['تابع كل عميل من أول استفسار حتى التجديد','From first inquiry to renewal'],
  courses:['الدورات والجداول والمقاعد','Courses, schedules and seats'],enrollments:['من سجّل في أي دورة','Who is enrolled where'],attendance:['سجّل الحضور لكل حصة','Log attendance per session'],events:['الفعاليات والمواسم','Events and seasons'],eventRegs:['المسجلون في الفعاليات وتسجيل الدخول','Event sign-ups and check-in'],
  finance:['الإيراد والمصروفات والصافي','Revenue, expenses and net'],payments:['كل دفعة وإيصالها','Every payment and its receipt'],expenses:['مصروفات المركز حسب البند','Centre expenses by category'],trainerPay:['نظام أجر كل مدرب','How each trainer is paid'],
