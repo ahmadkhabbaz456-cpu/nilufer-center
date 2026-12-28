@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function staffDoc() { return /databases/$(database)/documents/staff/$(request.auth.uid); }
+    function active() { return signedIn() && exists(staffDoc()) && get(staffDoc()).data.active != false; }
+    function myRole() { return get(staffDoc()).data.role; }
+    function admin() { return active() && myRole() in ['owner', 'manager', 'accountant']; }
+    function lead() { return active() && myRole() in ['owner', 'manager']; }
+
+    // Who set the system up first. Readable so the login page knows if setup is done.
+    match /meta/owner {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid', 'at']);
+    }
+
+    // Team members and their roles.
+    match /staff/{uid} {
+      allow read: if active() || (signedIn() && request.auth.uid == uid);
+      allow create: if lead()
+        || (signedIn() && request.auth.uid == uid
+            && get(/databases/$(database)/documents/meta/owner).data.uid == uid
+            && request.resource.data.role == 'owner');
+      allow update: if lead()
+        && !(resource.data.role == 'owner' && myRole() != 'owner');
+      allow delete: if false;
+    }
+
+    // Public sign-up form: anyone may send a request, only the team can read it.
+    match /requests/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['text', 'kind', 'name', 'phone', 'created', 'status'])
+        && request.resource.data.text is string && request.resource.data.text.size() < 2000
+        && request.resource.data.name is string && request.resource.data.name.size() < 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() < 20
+        && request.resource.data.kind in ['course', 'event']
+        && request.resource.data.created is string && request.resource.data.created.size() < 40
+        && request.resource.data.status == 'new';
+      allow read, update: if active() && myRole() != 'trainer';
+      allow delete: if lead();
+    }
+
+    // Finance and B2B: owner, manager and accountant only.
+    match /{coll}/{id} {
+      allow read, write: if coll in ['expenses', 'trainerPay', 'orgs', 'deals', 'contracts'] && admin();
+    }
+
+    // Read by the whole team, changed only by owner, manager and accountant.
+    match /{coll}/{id} {
+      allow read: if coll in ['courses', 'events', 'campaigns', 'templates'] && active();
+      allow write: if coll in ['courses', 'events', 'campaigns', 'templates'] && admin();
+    }
+
+    // Day-to-day records: the whole active team.
+    match /{coll}/{id} {
+      allow read, write: if coll in ['clients', 'activities', 'enrollments', 'attendance', 'eventRegs',
+                                     'payments', 'trainers', 'tasks', 'reviews'] && active();
+    }
+  }
+}

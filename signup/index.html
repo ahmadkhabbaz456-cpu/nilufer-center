@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التسجيل في مركز نيلوفر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E1430;--mute:#6F6681;--line:#E6E1EE;--plum:#26133F;--violet:#5B2A86;--violetBg:#F1EBF8;--green:#1F8F55;--coral:#C9415E;
+--spectrum:linear-gradient(90deg,#F7B267,#F4845F,#E5607A,#B24BC7,#5B4BE0,#1E9BF0,#2CC4A3)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:#F6F3FA;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:var(--plum);color:#EDE6F6;padding:34px 20px 70px;text-align:center;position:relative}
+header::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--spectrum)}
+header img{width:84px;height:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}
+header h1{margin:12px 0 4px;font-size:24px;font-weight:600}
+header p{margin:0;color:#BFB2D4;font-size:14.5px}
+main{max-width:560px;margin:-48px auto 40px;padding:0 16px;position:relative;z-index:1}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(38,19,63,.10);padding:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--violetBg);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14.5px;padding:10px;border-radius:9px;color:var(--violet);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(38,19,63,.12);color:var(--ink)}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+label small{color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);outline-offset:1px;border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--violet)}
+.chips label:has(input:checked){border-color:var(--violet);background:var(--violetBg);color:var(--violet)}
+.cons{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.cons label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:8px 0}
+.cons input{width:18px;height:18px;margin-top:3px;accent-color:var(--violet);flex:none}
+.err{color:var(--coral);font-size:13.5px;min-height:20px;margin-top:10px}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;font-size:16px;background:var(--green);color:#fff;cursor:pointer}
+.send:hover{filter:brightness(1.06)}
+.send:focus-visible{outline:3px solid #9AD8B5;outline-offset:2px}
+.note{font-size:12.5px;color:var(--mute);text-align:center;margin-top:12px}
+.done{text-align:center;padding:10px 0}.done h2{margin:6px 0;font-size:20px}
+.done .alt{display:inline-block;margin-top:10px;color:var(--violet);background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+.hide{display:none!important}
+.ev{background:#FBF7EE;border:1px solid #EEDFC0;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:4px}
+footer{text-align:center;font-size:12.5px;color:var(--mute);padding:0 16px 30px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .4s ease-out}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<header>
+ <img src="../mark.png" alt="شعار مركز نيلوفر">
+ <h1>سجّل في مركز نيلوفر</h1>
+ <p>عبّ البيانات، ونتواصل معك على واتساب</p>
+</header>
+<main>
+ <div class="card" id="formCard">
+  <div class="seg" role="group" aria-label="نوع التسجيل">
+   <button type="button" id="tCourse" aria-pressed="true">دورة أو ورشة</button>
+   <button type="button" id="tEvent" aria-pressed="false">ليالي الأركان</button>
+  </div>
+  <form id="f" novalidate>
+   <div id="evInfo" class="ev hide">فعالية مجانية لكل العائلة داخل المركز، والتسجيل المسبق مطلوب. نعلن الموعد الدقيق قريباً.</div>
+   <label for="name">الاسم الكامل</label>
+   <input id="name" autocomplete="name" required>
+   <label for="phone">رقم الجوال <small>(نتواصل عليه بواتساب)</small></label>
+   <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" required>
+
+   <div id="courseOnly">
+    <label>التسجيل لـ</label>
+    <div class="chips" role="radiogroup">
+     <label><input type="radio" name="who" value="child" checked> طفلي</label>
+     <label><input type="radio" name="who" value="me"> نفسي</label>
+    </div>
+    <div class="row" id="childRow">
+     <div><label for="child">اسم الطفل</label><input id="child"></div>
+     <div><label for="age">عمر الطفل</label><input id="age" type="number" min="3" max="18" inputmode="numeric"></div>
+    </div>
+    <label for="dept">القسم اللي يهمك</label>
+    <select id="dept">
+     <option value="">اختر القسم</option>
+     <option>الفنون التشكيلية</option><option>الموسيقى</option><option>المسرح</option><option>الخط العربي</option>
+     <option>الحرف اليدوية</option><option>المكياج السينمائي</option><option>الدورات المعتمدة</option><option>البودكاست</option>
+     <option>غير متأكد، أبي استشارة</option>
+    </select>
+    <label>الوقت المناسب</label>
+    <div class="chips" role="radiogroup">
+     <label><input type="radio" name="time" value="عصراً"> عصراً</label>
+     <label><input type="radio" name="time" value="مساءً" checked> مساءً</label>
+     <label><input type="radio" name="time" value="نهاية الأسبوع"> نهاية الأسبوع</label>
+    </div>
+   </div>
+
+   <div id="eventOnly" class="hide">
+    <div class="row">
+     <div><label for="adults">عدد البالغين</label><input id="adults" type="number" min="1" max="10" value="1" inputmode="numeric"></div>
+     <div><label for="kids">عدد الأطفال</label><input id="kids" type="number" min="0" max="10" value="0" inputmode="numeric"></div>
+    </div>
+    <label>الليلة</label>
+    <div class="chips" role="radiogroup">
+     <label><input type="radio" name="night" value="1" checked> الليلة الأولى</label>
+     <label><input type="radio" name="night" value="2"> الليلة الثانية</label>
+    </div>
+   </div>
+
+   <label for="src">كيف عرفتنا؟</label>
+   <select id="src"><option value="">اختر</option><option>إنستغرام</option><option>سناب</option><option>تيك توك</option><option>Google</option><option>صديق</option><option>مدرسة</option><option>مررت بالمركز</option><option>غير ذلك</option></select>
+   <label for="note">ملاحظات <small>(اختياري)</small></label>
+   <textarea id="note" rows="2"></textarea>
+
+   <div class="cons">
+    <label><input type="checkbox" id="cContact" checked> أوافق إن المركز يتواصل معي بخصوص الدورات والفعاليات.</label>
+    <label><input type="checkbox" id="cPhoto"> أوافق على تصوير المشارك في الأنشطة لاستخدامها في حسابات المركز.</label>
+   </div>
+   <div class="err" id="err" role="alert"></div>
+   <button class="send" type="submit" id="sendBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg><span id="sendTxt">أرسل الطلب</span></button>
+   <p class="note">بياناتك تروح للمركز بس، وما تُشارك مع أي جهة.</p>
+  </form>
+ </div>
+ <div class="card done hide" id="doneCard">
+  <img src="../mark.png" alt="" style="width:56px">
+  <h2>وصلنا طلبك</h2>
+  <p>نتواصل معك على واتساب خلال يوم عمل.</p>
+  <a class="send" id="again" target="_blank" rel="noopener">تبي تكلمنا الحين؟ افتح واتساب</a>
+ </div>
+</main>
+<footer>مركز نيلوفر للتدريب والفنون · تبوك · 050 650 5136</footer>
+<script src="../fb.js"></script>
+<script>
+"use strict";
+const CFG={apiKey:"AIzaSyDMJKB7-j7_adMWqd4xqkYmkkVdLJdWZqc",authDomain:"nilufer-center.firebaseapp.com",projectId:"nilufer-center",storageBucket:"nilufer-center.firebasestorage.app",messagingSenderId:"259772349205",appId:"1:259772349205:web:872e7911bb92fbab38071c"};
+let fs=null;try{fs=FB.initializeFirestore(FB.initializeApp(CFG),{localCache:FB.memoryLocalCache()})}catch(e){}
+const WA="966506505136";const $=s=>document.querySelector(s);let mode="course",msg="";
+function setMode(m){mode=m;$("#tCourse").setAttribute("aria-pressed",m==="course");$("#tEvent").setAttribute("aria-pressed",m==="event");
+ $("#courseOnly").classList.toggle("hide",m!=="course");$("#eventOnly").classList.toggle("hide",m!=="event");$("#evInfo").classList.toggle("hide",m!=="event");$("#err").textContent=""}
+$("#tCourse").onclick=()=>setMode("course");$("#tEvent").onclick=()=>setMode("event");
+if(/event|arkan/i.test(location.hash))setMode("event");
+document.querySelectorAll('input[name=who]').forEach(r=>r.onchange=()=>$("#childRow").classList.toggle("hide",r.value==="me"&&r.checked));
+const val=s=>$(s).value.trim(),radio=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+$("#f").onsubmit=e=>{e.preventDefault();const err=$("#err");err.textContent="";
+ const name=val("#name"),phone=val("#phone").replace(/[^\d+]/g,"");
+ if(name.length<3){err.textContent="اكتب اسمك الكامل.";$("#name").focus();return}
+ if(!/^(05\d{8}|\+?9665\d{8})$/.test(phone)){err.textContent="رقم الجوال لازم يكون مثل 05xxxxxxxx.";$("#phone").focus();return}
+ const L=["طلب تسجيل · مركز نيلوفر","نوع الطلب: "+(mode==="event"?"فعالية ليالي الأركان":"دورة"),"الاسم: "+name,"الجوال: "+phone];
+ if(mode==="course"){const forChild=radio("who")==="child";
+  if(forChild){const c=val("#child");if(!c){err.textContent="اكتب اسم الطفل.";$("#child").focus();return}L.push("اسم الطفل: "+c);if(val("#age"))L.push("عمر الطفل: "+val("#age"))}
+  if(val("#dept"))L.push("القسم: "+val("#dept"));L.push("الوقت المناسب: "+radio("time"))}
+ else{const a=+val("#adults")||0,k=+val("#kids")||0;if(a<1){err.textContent="لازم يكون فيه شخص بالغ واحد على الأقل.";return}L.push("عدد البالغين: "+a,"عدد الأطفال: "+k,"الليلة: "+radio("night"))}
+ if(val("#src"))L.push("كيف عرفتنا: "+val("#src"));if(val("#note"))L.push("ملاحظات: "+val("#note").replace(/\n/g," "));
+ L.push("موافقة التواصل: "+($("#cContact").checked?"نعم":"لا"),"موافقة التصوير: "+($("#cPhoto").checked?"نعم":"لا"));
+ msg=L.join("\n");const url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);$("#again").href=url;
+ const btn=$("#sendBtn");btn.disabled=true;$("#sendTxt").textContent="جاري الإرسال…";
+ const done=()=>{$("#formCard").classList.add("hide");$("#doneCard").classList.remove("hide");scrollTo(0,0)};
+ const viaWa=()=>{window.open(url,"_blank","noopener");$("#doneCard h2").textContent="تم تجهيز طلبك";$("#doneCard p").textContent="انفتح واتساب برسالة جاهزة. اضغط «إرسال» هناك، ونرد عليك بأقرب وقت.";$("#again").textContent="افتح واتساب مرة ثانية";done()};
+ if(!fs){viaWa();return}
+ const t=setTimeout(()=>{btn.disabled=false;$("#sendTxt").textContent="أرسل الطلب";err.textContent="الاتصال بطيء. جرّب مرة ثانية، أو أرسل على واتساب.";showWa()},12000);
+ FB.addDoc(FB.collection(fs,"requests"),{text:msg,kind:mode,name:name.slice(0,99),phone:phone.slice(0,19),created:new Date().toISOString(),status:"new"})
+  .then(()=>{clearTimeout(t);done()}).catch(()=>{clearTimeout(t);viaWa()})};
+function showWa(){if($("#waAlt"))return;const a=document.createElement("button");a.type="button";a.id="waAlt";a.className="send";a.style.background="#fff";a.style.color="var(--green)";a.style.border="1px solid var(--green)";a.style.marginTop="8px";a.textContent="أرسل على واتساب بدلاً من ذلك";a.onclick=()=>window.open($("#again").href,"_blank","noopener");$("#sendBtn").after(a)}
+</script>
+<script>
+"use strict";
+const CFG={apiKey:"AIzaSyDMJKB7-j7_adMWqd4xqkYmkkVdLJdWZqc",authDomain:"nilufer-center.firebaseapp.com",projectId:"nilufer-center",storageBucket:"nilufer-center.firebasestorage.app",messagingSenderId:"259772349205",appId:"1:259772349205:web:872e7911bb92fbab38071c"};
+let fs=null;try{fs=FB.initializeFirestore(FB.initializeApp(CFG),{localCache:FB.memoryLocalCache()})}catch(e){}
+const WA="966506505136";const $=s=>document.querySelector(s);let mode="course",msg="";
+function setMode(m){mode=m;$("#tCourse").setAttribute("aria-pressed",m==="course");$("#tEvent").setAttribute("aria-pressed",m==="event");
+ $("#courseOnly").classList.toggle("hide",m!=="course");$("#eventOnly").classList.toggle("hide",m!=="event");$("#evInfo").classList.toggle("hide",m!=="event");$("#err").textContent=""}
+$("#tCourse").onclick=()=>setMode("course");$("#tEvent").onclick=()=>setMode("event");
+if(/event|arkan/i.test(location.hash))setMode("event");
+document.querySelectorAll('input[name=who]').forEach(r=>r.onchange=()=>$("#childRow").classList.toggle("hide",r.value==="me"&&r.checked));
+const val=s=>$(s).value.trim(),radio=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+$("#f").onsubmit=e=>{e.preventDefault();const err=$("#err");err.textContent="";
+ const name=val("#name"),phone=val("#phone").replace(/[^\d+]/g,"");
+ if(name.length<3){err.textContent="اكتب اسمك الكامل.";$("#name").focus();return}
+ if(!/^(05\d{8}|\+?9665\d{8})$/.test(phone)){err.textContent="رقم الجوال لازم يكون مثل 05xxxxxxxx.";$("#phone").focus();return}
+ const L=["طلب تسجيل · مركز نيلوفر","نوع الطلب: "+(mode==="event"?"فعالية ليالي الأركان":"دورة"),"الاسم: "+name,"الجوال: "+phone];
+ if(mode==="course"){const forChild=radio("who")==="child";
+  if(forChild){const c=val("#child");if(!c){err.textContent="اكتب اسم الطفل.";$("#child").focus();return}L.push("اسم الطفل: "+c);if(val("#age"))L.push("عمر الطفل: "+val("#age"))}
+  if(val("#dept"))L.push("القسم: "+val("#dept"));L.push("الوقت المناسب: "+radio("time"))}
+ else{const a=+val("#adults")||0,k=+val("#kids")||0;if(a<1){err.textContent="لازم يكون فيه شخص بالغ واحد على الأقل.";return}L.push("عدد البالغين: "+a,"عدد الأطفال: "+k,"الليلة: "+radio("night"))}
+ if(val("#src"))L.push("كيف عرفتنا: "+val("#src"));if(val("#note"))L.push("ملاحظات: "+val("#note").replace(/\n/g," "));
+ L.push("موافقة التواصل: "+($("#cContact").checked?"نعم":"لا"),"موافقة التصوير: "+($("#cPhoto").checked?"نعم":"لا"));
+ msg=L.join("\n");const url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);$("#again").href=url;
+ const btn=$("#sendBtn");btn.disabled=true;$("#sendTxt").textContent="جاري الإرسال…";
+ const done=()=>{$("#formCard").classList.add("hide");$("#doneCard").classList.remove("hide");scrollTo(0,0)};
+ const viaWa=()=>{window.open(url,"_blank","noopener");$("#doneCard h2").textContent="تم تجهيز طلبك";$("#doneCard p").textContent="انفتح واتساب برسالة جاهزة. اضغط «إرسال» هناك، ونرد عليك بأقرب وقت.";$("#again").textContent="افتح واتساب مرة ثانية";done()};
+ if(!fs){viaWa();return}
+ const t=setTimeout(()=>{btn.disabled=false;$("#sendTxt").textContent="أرسل الطلب";err.textContent="الاتصال بطيء. جرّب مرة ثانية، أو أرسل على واتساب.";showWa()},12000);
+ FB.addDoc(FB.collection(fs,"requests"),{text:msg,kind:mode,name:name.slice(0,99),phone:phone.slice(0,19),created:new Date().toISOString(),status:"new"})
+  .then(()=>{clearTimeout(t);done()}).catch(()=>{clearTimeout(t);viaWa()})};
+function showWa(){if($("#waAlt"))return;const a=document.createElement("button");a.type="button";a.id="waAlt";a.className="send";a.style.background="#fff";a.style.color="var(--green)";a.style.border="1px solid var(--green)";a.style.marginTop="8px";a.textContent="أرسل على واتساب بدلاً من ذلك";a.onclick=()=>window.open($("#again").href,"_blank","noopener");$("#sendBtn").after(a)}
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("#copied").textContent="انتسخت. الصقها في محادثة واتساب مع 0506505136."}catch(e){$("#copied").textContent=msg}};
+</script>
+</body>
+</html>
